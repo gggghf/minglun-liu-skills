@@ -26,3 +26,12 @@ https://skillhq.dev/skills/minglun-liu/earning-channel-screening
 
 MIT licensed. The audit is read-only and never reproduces secret values; it is
 a preflight check, not a guarantee of security.
+
+## Demo case: Max-Flow solver — CONDITIONAL
+
+A Max-Flow solver looked ready to ship, but the preflight verdict was **CONDITIONAL**. The blocker was not the algorithm — it was a **silent-failure parser**: malformed input could be accepted or dropped without a clear error, so a wrong result could look like a successful run.
+
+- **Evidence:** the solver was checked against **200 random graphs** to separate algorithm correctness from input-handling risk.
+- **Minimal fix:** make the parser fail loudly on malformed input instead of silently continuing, add a regression test for that case, and re-run the checks — no solver rewrite needed.
+
+Want the same evidence-backed GO / CONDITIONAL / NO-GO check on your agent repository? Get the full **Agent Preflight Auditor** (€7.99): https://skillhq.dev/skills/minglun-liu/agent-preflight-auditor
