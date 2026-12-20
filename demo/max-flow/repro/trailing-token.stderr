@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/home/hatch/workspace/makefun/max-flow-blitz/repo/main.py", line 117, in <module>
+    main()
+  File "/home/hatch/workspace/makefun/max-flow-blitz/repo/main.py", line 113, in main
+    sys.stdout.write(solve(sys.stdin.buffer.read()))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/makefun/max-flow-blitz/repo/main.py", line 92, in solve
+    n, m = nums[pos], nums[pos + 1]
+                      ~~~~^^^^^^^^^
+IndexError: list index out of range

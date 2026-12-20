@@ -29,9 +29,19 @@ a preflight check, not a guarantee of security.
 
 ## Demo case: Max-Flow solver — CONDITIONAL
 
-A Max-Flow solver looked ready to ship, but the preflight verdict was **CONDITIONAL**. The blocker was not the algorithm — it was a **silent-failure parser**: malformed input could be accepted or dropped without a clear error, so a wrong result could look like a successful run.
+A solver that returned the correct result for valid input still showed significant input-handling risks during preflight review.
 
-- **Evidence:** the solver was checked against **200 random graphs** to separate algorithm correctness from input-handling risk.
-- **Minimal fix:** make the parser fail loudly on malformed input instead of silently continuing, add a regression test for that case, and re-run the checks — no solver rewrite needed.
+Reproduction tests confirmed:
 
-Want the same evidence-backed GO / CONDITIONAL / NO-GO check on your agent repository? Get the full **Agent Preflight Auditor** (€7.99): https://skillhq.dev/skills/minglun-liu/agent-preflight-auditor
+- Valid input: correct output of 5.
+- Truncated input: exit code 0, but an incorrect output of 0 instead of 5.
+- Negative node ID: execution timed out.
+- Out-of-range node ID and unexpected trailing tokens: execution failed.
+
+Verdict: CONDITIONAL.
+
+Recommended actions: validate input length and node bounds, reject malformed input explicitly, and add regression tests before release.
+
+The reproduction logs and audit report document the findings and their limitations. This is a preflight review, not a guarantee of correctness or security. Full demo package (audit report, reproduction script, measured logs): [demo/max-flow](demo/max-flow/README.md)
+
+Try the free Agent Preflight Lite, or get the full Agent Preflight Auditor (€7.99) for a more comprehensive review: https://skillhq.dev/skills/minglun-liu/agent-preflight-auditor

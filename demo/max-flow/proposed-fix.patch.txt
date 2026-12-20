@@ -1,0 +1,44 @@
+Proposed minimal fix for repo/main.py solve() — TEXT PROPOSAL ONLY.
+Not applied to the solver in this audit (read-only audit; fixes are
+reported, not applied). Apply, then re-run repro/run_repro.sh and the
+kit examples; truncated.in must raise instead of printing 0.
+
+--- a/main.py
++++ b/main.py
+@@
+ def solve(data):
+     # Networks back to back until EOF, no count first (kit format).
+     nums = list(map(int, data.split()))
+     out = []
+     pos = 0
+     total = len(nums)
++    net = 0
+     while pos < total:
++        if pos + 1 >= total:
++            raise ValueError(f"network {net}: truncated header at token {pos}")
+         n, m = nums[pos], nums[pos + 1]
+         pos += 2
+         end = pos + 3 * m
++        if n <= 0 or m < 0 or end > total:
++            raise ValueError(
++                f"network {net}: bad header n={n} m={m} "
++                f"(need {3 * m} edge tokens, have {total - pos})")
+         edges = list(zip(nums[pos:end:3], nums[pos + 1:end:3],
+                          nums[pos + 2:end:3]))
++        for u, v, c in edges:
++            if not (0 <= u < n and 0 <= v < n) or c < 0:
++                raise ValueError(
++                    f"network {net}: invalid edge ({u}, {v}, {c}) for n={n}")
+         pos = end
+         out.append(str(max_flow(n, edges)))
++        net += 1
+     return "\n".join(out) + ("\n" if out else "")
+
+Why this is the whole fix:
+- Truncation now raises with the network index instead of letting zip()
+  silently drop the partial edge (the silent-wrong-answer path).
+- Negative / out-of-range node ids raise instead of wrapping via
+  Python negative indexing (head[-1]) or crashing mid-file.
+- Valid kit-format files are unaffected: every check passes on the
+  three kit examples by construction (headers complete, ids in range).
+- The Dinic core is untouched; no solver rewrite.

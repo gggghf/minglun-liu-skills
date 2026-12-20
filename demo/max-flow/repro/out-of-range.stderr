@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "/home/hatch/workspace/makefun/max-flow-blitz/repo/main.py", line 117, in <module>
+    main()
+  File "/home/hatch/workspace/makefun/max-flow-blitz/repo/main.py", line 113, in main
+    sys.stdout.write(solve(sys.stdin.buffer.read()))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/makefun/max-flow-blitz/repo/main.py", line 98, in solve
+    out.append(str(max_flow(n, edges)))
+                   ^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/makefun/max-flow-blitz/repo/main.py", line 25, in max_flow
+    nxt[ec] = head[v]
+              ~~~~^^^
+IndexError: list index out of range
