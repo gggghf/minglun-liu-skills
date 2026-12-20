@@ -16,8 +16,9 @@ Install:
 /plugin install agent-preflight-lite@minglun-liu-skills
 ```
 
-The full **Agent Preflight Auditor** (€7.99) adds dependency, idempotency,
-observability and rollback depth with a structured sample report:
+The full **Agent Preflight Auditor** (€7.99) adds dependency pinning,
+silent-failure test paths, observability and rollback depth with a structured
+sample report (the full Auditor reports PASS / CONDITIONAL / FAIL):
 https://skillhq.dev/skills/minglun-liu/agent-preflight-auditor
 
 Also on SkillHQ: **Earning Channel Screening** (€5) — screen gig/bounty
